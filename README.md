@@ -1,111 +1,111 @@
 # MCP Chat
 
-MCP Chat is a command-line interface application that enables interactive chat capabilities with AI models through the Anthropic API. The application supports document retrieval, command-based prompts, and extensible tool integrations via the MCP (Model Context Protocol) architecture.
+O MCP Chat é uma aplicação de linha de comando (CLI) que permite conversar de forma interativa com modelos de IA por meio da API da Anthropic. A aplicação oferece recuperação de documentos, prompts baseados em comandos e integrações de ferramentas extensíveis através da arquitetura MCP (Model Context Protocol).
 
-## Prerequisites
+## Pré-requisitos
 
-- Python 3.10 to 3.13
-- Anthropic API Key
+- Python 3.10 a 3.13
+- Chave de API da Anthropic
 
-## Setup
+## Configuração
 
-### Step 1: Configure the environment variables
+### Passo 1: Configurar as variáveis de ambiente
 
-1. Create or edit the `.env` file in the project root and verify that the following variables are set correctly:
+1. Crie ou edite o arquivo `.env` na raiz do projeto e verifique se as seguintes variáveis estão definidas corretamente:
 
 ```
-ANTHROPIC_API_KEY=""  # Enter your Anthropic API secret key
+ANTHROPIC_API_KEY=""  # Insira sua chave secreta da API da Anthropic
 ```
 
-### Step 2: Install dependencies
+### Passo 2: Instalar as dependências
 
-#### Option 1: Setup with uv (Recommended)
+#### Opção 1: Configuração com uv (Recomendado)
 
-[uv](https://github.com/astral-sh/uv) is a fast Python package installer and resolver.
+O [uv](https://github.com/astral-sh/uv) é um instalador e resolvedor de pacotes Python rápido.
 
-1. Install uv, if not already installed:
+1. Instale o uv, caso ainda não esteja instalado:
 
 ```bash
 pip install uv
 ```
 
-2. Create and activate a virtual environment:
+2. Crie e ative um ambiente virtual:
 
 ```bash
 uv venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+source .venv/bin/activate  # No Windows: .venv\Scripts\activate
 ```
 
-3. Install dependencies:
+3. Instale as dependências:
 
 ```bash
 uv pip install -e .
 ```
 
-4. Run the project
+4. Execute o projeto:
 
 ```bash
 uv run main.py
 ```
 
-#### Option 2: Setup without uv
+#### Opção 2: Configuração sem uv
 
-1. Create and activate a virtual environment:
+1. Crie e ative um ambiente virtual:
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+source .venv/bin/activate  # No Windows: .venv\Scripts\activate
 ```
 
-2. Install dependencies, and set `USE_UV=0` in the `.env` file:
+2. Instale as dependências e defina `USE_UV=0` no arquivo `.env`:
 
 ```bash
 pip install "anthropic<1" python-dotenv prompt-toolkit "mcp[cli]>=1.8.0,<2" "certifi==2026.10.18"
 ```
 
-3. Run the project
+3. Execute o projeto:
 
 ```bash
 python main.py
 ```
 
-## Usage
+## Uso
 
-### Basic Interaction
+### Interação básica
 
-Simply type your message and press Enter to chat with the model.
+Basta digitar sua mensagem e pressionar Enter para conversar com o modelo.
 
-### Document Retrieval
+### Recuperação de documentos
 
-Use the @ symbol followed by a document ID to include document content in your query:
+Use o símbolo @ seguido do ID de um documento para incluir o conteúdo dele na sua pergunta:
 
 ```
 > Tell me about @deposition.md
 ```
 
-### Commands
+### Comandos
 
-Use the / prefix to execute commands defined in the MCP server:
+Use o prefixo / para executar comandos definidos no servidor MCP:
 
 ```
 > /format deposition.md
 ```
 
-Commands will auto-complete when you press Tab.
+Os comandos são completados automaticamente ao pressionar Tab.
 
-## Development
+## Desenvolvimento
 
-### Adding New Documents
+### Adicionando novos documentos
 
-Edit the `mcp_server.py` file to add new documents to the `docs` dictionary.
+Edite o arquivo `mcp_server.py` para adicionar novos documentos ao dicionário `docs`.
 
-### Implementing MCP Features
+### Implementando os recursos do MCP
 
-To fully implement the MCP features:
+Para implementar completamente os recursos do MCP:
 
-1. Complete the TODOs in `mcp_server.py`
-2. Implement the missing functionality in `mcp_client.py`
+1. Conclua os TODOs em `mcp_server.py`
+2. Implemente a funcionalidade que está faltando em `mcp_client.py`
 
-### Linting and Typing Check
+### Lint e verificação de tipos
 
-There are no lint or type checks implemented.
+Não há verificações de lint ou de tipos implementadas.
