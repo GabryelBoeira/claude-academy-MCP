@@ -1,3 +1,5 @@
+# Pacote do MCP-SDK para python
+from pydantic import Field
 from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP("DocumentMCP", log_level="ERROR")
@@ -12,8 +14,39 @@ docs = {
     "spec.txt": "These specifications define the technical requirements for the equipment.",
 }
 
-# TODO: Write a tool to read a doc
-# TODO: Write a tool to edit a doc
+
+# Write a tool to read a doc
+@mcp.tool(
+    name="read_doc_contents",
+    description="Reads the contents of a document given its ID.",
+)
+def read_document(doc_id: str = Field(description="The ID of the document to read")):
+    if doc_id not in docs:
+        raise ValueError(f"Document: {doc_id} not found.")
+
+    return docs[doc_id]
+
+
+# Write a tool to edit a doc
+@mcp.tool(
+    name="edit_doc_contents",
+    description="Edits the contents of a document given its ID and new content.",
+)
+def edit_document(
+    doc_id: str = Field(description="The ID of the document to edit"),
+    old_content: str = Field(
+        description="The old content of the document replaced, equals the current content of the document"
+    ),
+    new_str: str = Field(description="The new content for the document"),
+):
+
+    if doc_id not in docs:
+        raise ValueError(f"Document: {doc_id} not found.")
+
+    docs[doc_id] = docs[doc_id].replace(old_content, new_str)
+    return f"Document: {doc_id} has been updated."
+
+
 # TODO: Write a resource to return all doc id's
 # TODO: Write a resource to return the contents of a particular doc
 # TODO: Write a prompt to rewrite a doc in markdown format
