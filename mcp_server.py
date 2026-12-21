@@ -47,8 +47,31 @@ def edit_document(
     return f"Document: {doc_id} has been updated."
 
 
-# TODO: Write a resource to return all doc id's
-# TODO: Write a resource to return the contents of a particular doc
+# Write a direct resource to return all doc id's
+@mcp.resource(
+    "docs://document",
+    name="list_documents",
+    mime_type="application/json",
+    description="Returns a list of all document IDs available in the system.",
+)
+def list_documents():
+    return list(docs.keys())
+
+
+# Write a Templated resource to return the contents of a particular doc
+@mcp.resource(
+    "docs://document/{doc_id}",
+    name="get_document_contents",
+    mime_type="text/plain",
+    description="Returns the contents of a specific document.",
+)
+def get_document_contents(doc_id: str):
+    if doc_id not in docs:
+        raise ValueError(f"Document with ID {doc_id} not found.")
+    return docs[doc_id]
+
+
+
 # TODO: Write a prompt to rewrite a doc in markdown format
 # TODO: Write a prompt to summarize a doc
 
