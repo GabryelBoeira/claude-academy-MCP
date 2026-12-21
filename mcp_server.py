@@ -43,7 +43,11 @@ def edit_document(
     if doc_id not in docs:
         raise ValueError(f"Document: {doc_id} not found.")
 
-    docs[doc_id] = docs[doc_id].replace(old_content, new_str)
+    current = docs[doc_id]
+    if old_content not in current:
+        return f"Content not found in document: {doc_id}."
+
+    docs[doc_id] = current.replace(old_content, new_str)
     return f"Document: {doc_id} has been updated."
 
 
