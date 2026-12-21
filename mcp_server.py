@@ -49,7 +49,7 @@ def edit_document(
 
 # Write a direct resource to return all doc id's
 @mcp.resource(
-    "docs://document",
+    "docs://documents",
     name="list_documents",
     mime_type="application/json",
     description="Returns a list of all document IDs available in the system.",
@@ -60,7 +60,7 @@ def list_documents():
 
 # Write a Templated resource to return the contents of a particular doc
 @mcp.resource(
-    "docs://document/{doc_id}",
+    "docs://documents/{doc_id}",
     name="get_document_contents",
     mime_type="text/plain",
     description="Returns the contents of a specific document.",
