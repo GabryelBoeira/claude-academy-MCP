@@ -1,6 +1,7 @@
 # Pacote do MCP-SDK para python
 from pydantic import Field
 from mcp.server.fastmcp import FastMCP
+from mcp.server.fastmcp.prompts import base
 
 mcp = FastMCP("DocumentMCP", log_level="ERROR")
 
@@ -20,7 +21,7 @@ docs = {
     name="read_doc_contents",
     description="Reads the contents of a document given its ID.",
 )
-def read_document(doc_id: str = Field(description="The ID of the document to read")):
+def read_doc_contents(doc_id: str = Field(description="The ID of the document to read")):
     if doc_id not in docs:
         raise ValueError(f"Document: {doc_id} not found.")
 
@@ -32,7 +33,7 @@ def read_document(doc_id: str = Field(description="The ID of the document to rea
     name="edit_doc_contents",
     description="Edits the contents of a document given its ID and new content.",
 )
-def edit_document(
+def edit_doc_contents(
     doc_id: str = Field(description="The ID of the document to edit"),
     old_content: str = Field(
         description="The old content of the document replaced, equals the current content of the document"
@@ -45,7 +46,7 @@ def edit_document(
 
     current = docs[doc_id]
     if old_content not in current:
-        return f"Content not found in document: {doc_id}."
+        raise ValueError(f"Content not found in document: {doc_id}.")
 
     docs[doc_id] = current.replace(old_content, new_str)
     return f"Document: {doc_id} has been updated."
@@ -75,9 +76,51 @@ def get_document_contents(doc_id: str):
     return docs[doc_id]
 
 
+# Write a prompt to rewrite a doc in markdown format
+@mcp.prompt(
+    name="format",
+    description="Rewrites the content of a document in a markdown format.",
+)
+def format_document(doc_id: str = Field(description="Id of the document to format"),) -> list[base.Message]:
 
-# TODO: Write a prompt to rewrite a doc in markdown format
-# TODO: Write a prompt to summarize a doc
+    prompt = f"""
+                Your goal is to reformat a document to be written with markdown syntax.
+                
+                The id of the document you need to reformat is:
+                    <document_id>
+                    {doc_id}
+                    </document_id>
+                
+                Add in headers, bullet points, tables, etc as necessary. Feel free to add in structure.
+                Use the 'edit_doc_contents' tool to edit the document. After the document has been edited, respond with the final version of the doc. Don't explain your changes.
+            """
+
+    return [base.UserMessage(prompt)]
+
+
+# Write a prompt to summarize a doc
+@mcp.prompt(
+    name="summarize",
+    description="Summarizes the content of a document.",
+)
+def summarize_document(
+    doc_id: str = Field(description="Id of the document to summarize"),
+) -> list[base.Message]:
+
+    prompt = f"""
+                Your goal is to summarize the contents of a document.
+
+                The id of the document you need to summarize is:
+                    <document_id>
+                    {doc_id}
+                    </document_id>
+
+                Use the 'read_doc_contents' tool to read the document.
+                Then write a concise summary with the key points as bullet points.
+                Don't edit the document.
+            """
+
+    return [base.UserMessage(prompt)]
 
 
 if __name__ == "__main__":
