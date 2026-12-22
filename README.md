@@ -2,6 +2,9 @@
 
 O MCP Chat é uma aplicação de linha de comando (CLI) que permite conversar de forma interativa com modelos de IA por meio da API da Anthropic. A aplicação oferece recuperação de documentos, prompts baseados em comandos e integrações de ferramentas extensíveis através da arquitetura MCP (Model Context Protocol).
 
+## Curso concluido
+- Certificado: [Introduction to Model Context Protocol](https://academy.claude.com/verify/b489f271b82e1e0e7d41d80f775d2e35)
+
 ## Pré-requisitos
 
 - Python 3.10 a 3.13
