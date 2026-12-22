@@ -43,12 +43,39 @@ def edit_document(
     if doc_id not in docs:
         raise ValueError(f"Document: {doc_id} not found.")
 
-    docs[doc_id] = docs[doc_id].replace(old_content, new_str)
+    current = docs[doc_id]
+    if old_content not in current:
+        return f"Content not found in document: {doc_id}."
+
+    docs[doc_id] = current.replace(old_content, new_str)
     return f"Document: {doc_id} has been updated."
 
 
-# TODO: Write a resource to return all doc id's
-# TODO: Write a resource to return the contents of a particular doc
+# Write a direct resource to return all doc id's
+@mcp.resource(
+    "docs://documents",
+    name="list_documents",
+    mime_type="application/json",
+    description="Returns a list of all document IDs available in the system.",
+)
+def list_documents():
+    return list(docs.keys())
+
+
+# Write a Templated resource to return the contents of a particular doc
+@mcp.resource(
+    "docs://documents/{doc_id}",
+    name="get_document_contents",
+    mime_type="text/plain",
+    description="Returns the contents of a specific document.",
+)
+def get_document_contents(doc_id: str):
+    if doc_id not in docs:
+        raise ValueError(f"Document with ID {doc_id} not found.")
+    return docs[doc_id]
+
+
+
 # TODO: Write a prompt to rewrite a doc in markdown format
 # TODO: Write a prompt to summarize a doc
 
