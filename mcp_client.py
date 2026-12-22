@@ -56,13 +56,15 @@ class MCPClient:
     ) -> types.CallToolResult | None:
         return await self.session().call_tool(tool_name, tool_input)
 
+    # Return a list of prompts defined by the MCP server
     async def list_prompts(self) -> list[types.Prompt]:
-        # TODO: Return a list of prompts defined by the MCP server
-        return []
+        result = await self.session().list_prompts()
+        return result.prompts
 
+    # Get a particular prompt defined by the MCP server
     async def get_prompt(self, prompt_name, args: dict[str, str]):
-        # TODO: Get a particular prompt defined by the MCP server
-        return []
+        result = await self.session().get_prompt(prompt_name, args)
+        return result.messages
 
     # Read a resource, parse the contents and return it
     async def read_resource(self, uri: str) -> Any:
